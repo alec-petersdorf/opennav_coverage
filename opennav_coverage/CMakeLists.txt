@@ -17,6 +17,8 @@ find_package(builtin_interfaces REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(opennav_coverage_msgs REQUIRED)
 find_package(Fields2Cover REQUIRED)
+find_package(PkgConfig REQUIRED)  # Add this line
+pkg_check_modules(GDAL REQUIRED gdal)  # Add this line
 
 # potentially replace with nav2_common, nav2_package()
 set(CMAKE_CXX_STANDARD 17)
@@ -24,6 +26,7 @@ add_compile_options(-Wall -Wextra -Wpedantic -Werror -Wdeprecated -fPIC -Wshadow
 
 include_directories(
   include
+  ${GDAL_INCLUDE_DIRS}  # Add this line
 )
 
 set(executable_name opennav_coverage)
@@ -59,7 +62,10 @@ ament_target_dependencies(${library_name}
   ${dependencies}
 )
 
-target_link_libraries(${library_name} Fields2Cover)
+target_link_libraries(${library_name} 
+  Fields2Cover 
+  ${GDAL_LIBRARIES}  # Add this line
+)
 
 add_executable(${executable_name}
   src/main.cpp

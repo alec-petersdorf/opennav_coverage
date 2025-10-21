@@ -10,6 +10,8 @@ find_package(Fields2Cover REQUIRED)
 find_package(opennav_coverage REQUIRED)
 find_package(opennav_coverage_msgs REQUIRED)
 find_package(tinyxml2 REQUIRED)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(GDAL REQUIRED gdal)
 
 # potentially replace with nav2_common, nav2_package()
 set(CMAKE_CXX_STANDARD 17)
@@ -17,6 +19,7 @@ add_compile_options(-Wall -Wextra -Wpedantic -Werror -Wdeprecated -fPIC -Wshadow
 
 include_directories(
   include
+  ${GDAL_INCLUDE_DIRS}
 )
 set(executable_name opennav_row_coverage)
 set(library_name ${executable_name}_core)
@@ -46,7 +49,7 @@ ament_target_dependencies(${library_name}
   ${dependencies}
 )
 
-target_link_libraries(${library_name} Fields2Cover tinyxml2::tinyxml2)
+target_link_libraries(${library_name} Fields2Cover tinyxml2::tinyxml2 ${GDAL_LIBRARIES})
 
 add_executable(${executable_name}
   src/main.cpp
@@ -58,7 +61,7 @@ ament_target_dependencies(${executable_name}
   ${dependencies}
 )
 
-target_link_libraries(${executable_name} Fields2Cover tinyxml2::tinyxml2)
+target_link_libraries(${executable_name} Fields2Cover tinyxml2::tinyxml2 ${GDAL_LIBRARIES})
 
 rclcpp_components_register_nodes(${library_name} "opennav_row_coverage::RowCoverageServer")
 

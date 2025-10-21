@@ -13,6 +13,8 @@ find_package(nav_msgs REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(opennav_coverage_msgs REQUIRED)
 find_package(behaviortree_cpp REQUIRED)
+find_package(PkgConfig REQUIRED)
+pkg_check_modules(GDAL REQUIRED gdal)
 
 # potentially replace with nav2_common, nav2_package()
 set(CMAKE_CXX_STANDARD 17)
@@ -20,6 +22,7 @@ add_compile_options(-Wall -Wextra -Wpedantic -Werror -Wdeprecated -fPIC -Wshadow
 
 include_directories(
   include
+  ${GDAL_INCLUDE_DIRS}
 )
 
 set(dependencies
@@ -43,6 +46,7 @@ list(APPEND plugin_libs opennav_cancel_complete_coverage_action_bt_node)
 
 foreach(bt_plugin ${plugin_libs})
   ament_target_dependencies(${bt_plugin} ${dependencies})
+  target_link_libraries(${bt_plugin} ${GDAL_LIBRARIES})
   target_compile_definitions(${bt_plugin} PRIVATE BT_PLUGIN_EXPORT)
 endforeach()
 
